@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Club &amp; Activity Portal | SRM TRP Engineering College</title>
+  <meta name="description" content="Browse clubs, register for events and track your campus activities at SRM TRP Engineering College, Tiruchirappalli.">
+
+  <!-- Bootstrap 5 + Bootstrap Icons + Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#clubs">Skip to clubs</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top site-nav">
+    <div class="container">
+      <a class="navbar-brand" href="#top"><i class="bi bi-people-fill me-2"></i>CampusConnect</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#clubs">Clubs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#myspace">My space</a></li>
+          <li class="nav-item"><a class="nav-link" href="#propose">Start a club</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sdg">SDG 9</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-sm btn-marigold" href="#myspace">
+              <i class="bi bi-bookmark-check me-1"></i><span id="navCount">0</span> saved
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <p class="hero-college">SRM TRP Engineering College, Tiruchirappalli</p>
+            <h1 class="hero-title">Find your club. Then show up.</h1>
+            <p class="hero-lead">Every club, workshop and competition on campus in one place. Join a club, register for an event, and keep track of everything you signed up for.</p>
+
+            <form class="hero-search" id="heroSearchForm" role="search">
+              <label for="heroSearch" class="visually-hidden">Search clubs</label>
+              <i class="bi bi-search"></i>
+              <input type="search" id="heroSearch" class="form-control" placeholder="Search clubs, e.g. robotics, music, coding">
+              <button class="btn btn-marigold" type="submit">Search clubs</button>
+            </form>
+
+            <dl class="hero-stats">
+              <div><dt>Active clubs</dt><dd id="statClubs">0</dd></div>
+              <div><dt>Upcoming events</dt><dd id="statEvents">0</dd></div>
+              <div><dt>Student members</dt><dd id="statMembers">0</dd></div>
+            </dl>
+          </div>
+
+          <div class="col-lg-5">
+            <aside class="coming-up" aria-labelledby="comingUpTitle">
+              <h2 id="comingUpTitle">Coming up on campus</h2>
+              <ol class="coming-list" id="heroEvents"></ol>
+              <a href="#events" class="coming-all">See all events</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- CLUBS -->
+    <section id="clubs" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Clubs</h2>
+          <p>Pick a category, or search by name. Select a club to read more and join.</p>
+        </div>
+
+        <div class="row g-3 align-items-center mb-4">
+          <div class="col-lg-8">
+            <div class="d-flex flex-wrap gap-2" id="categoryChips" role="group" aria-label="Filter clubs by category"></div>
+          </div>
+          <div class="col-lg-4">
+            <div class="input-group">
+              <label for="clubSearch" class="visually-hidden">Search clubs</label>
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input type="search" class="form-control" id="clubSearch" placeholder="Search clubs">
+              <label for="clubSort" class="visually-hidden">Sort clubs</label>
+              <select class="form-select flex-grow-0 w-auto" id="clubSort">
+                <option value="name">A to Z</option>
+                <option value="members">Most members</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p class="result-count" id="clubCount" aria-live="polite"></p>
+        <div class="row g-4" id="clubGrid"></div>
+        <div class="empty-state d-none" id="clubEmpty">
+          <i class="bi bi-search"></i>
+          <p><strong>No clubs match that search.</strong><br>Try a different word, or clear the category filter.</p>
+          <button class="btn btn-outline-ink" id="clearFilters">Show all clubs</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Events and activities</h2>
+          <p>Register in one tap. Seats are counted live.</p>
+        </div>
+
+        <ul class="nav nav-pills event-tabs mb-4" id="eventTabs" role="tablist">
+          <li class="nav-item"><button class="nav-link active" data-filter="upcoming" type="button">Upcoming</button></li>
+          <li class="nav-item"><button class="nav-link" data-filter="registered" type="button">I registered</button></li>
+          <li class="nav-item"><button class="nav-link" data-filter="past" type="button">Past</button></li>
+        </ul>
+
+        <div class="row g-4" id="eventList"></div>
+        <div class="empty-state d-none" id="eventEmpty">
+          <i class="bi bi-calendar-x"></i>
+          <p id="eventEmptyText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY SPACE -->
+    <section id="myspace" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>My space</h2>
+          <p>Your clubs, events and club proposals. Saved in this browser, so you can come back anytime.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <form class="panel needs-validation" id="profileForm" novalidate>
+              <h3>Student profile</h3>
+              <div class="mb-3">
+                <label for="pName" class="form-label">Full name</label>
+                <input type="text" class="form-control" id="pName" required minlength="3" autocomplete="name">
+                <div class="invalid-feedback">Enter your full name (at least 3 letters).</div>
+              </div>
+              <div class="mb-3">
+                <label for="pReg" class="form-label">Register number</label>
+                <input type="text" class="form-control" id="pReg" required pattern="[A-Za-z0-9]{6,15}">
+                <div class="invalid-feedback">Use 6 to 15 letters or numbers, no spaces.</div>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-7">
+                  <label for="pDept" class="form-label">Department</label>
+                  <select class="form-select" id="pDept" required>
+                    <option value="">Choose</option>
+                    <option>CSE</option>
+                    <option>CSE (AI &amp; DS)</option>
+                    <option>CSE (AI &amp; ML)</option>
+                    <option>IT</option>
+                  </select>
+                  <div class="invalid-feedback">Choose your department.</div>
+                </div>
+                <div class="col-5">
+                  <label for="pYear" class="form-label">Year</label>
+                  <select class="form-select" id="pYear" required>
+                    <option value="">Choose</option>
+                    <option>1</option><option>2</option><option>3</option><option>4</option>
+                  </select>
+                  <div class="invalid-feedback">Choose a year.</div>
+                </div>
+              </div>
+              <button class="btn btn-ink w-100" type="submit">Save profile</button>
+              <p class="profile-saved d-none" id="profileSaved"></p>
+            </form>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="row g-4">
+              <div class="col-md-6">
+                <div class="panel h-100">
+                  <h3>My clubs <span class="badge-count" id="myClubsCount">0</span></h3>
+                  <ul class="my-list" id="myClubs"></ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="panel h-100">
+                  <h3>My events <span class="badge-count" id="myEventsCount">0</span></h3>
+                  <ul class="my-list" id="myEvents"></ul>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="panel">
+                  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h3 class="mb-0">My club proposals <span class="badge-count" id="myProposalsCount">0</span></h3>
+                    <button class="btn btn-sm btn-outline-ink" id="resetAll" type="button">Clear all my data</button>
+                  </div>
+                  <ul class="my-list mt-3" id="myProposals"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROPOSE A CLUB -->
+    <section id="propose" class="section section-alt">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <div class="section-head mb-3">
+              <h2>Start a club</h2>
+              <p>Have an idea that is not on the list yet? Send a proposal. It needs a purpose, a first activity and at least five interested students.</p>
+            </div>
+            <ul class="tick-list">
+              <li>Proposals are saved to your space right away.</li>
+              <li>A faculty coordinator reviews each one.</li>
+              <li>Approved clubs appear in the directory.</li>
+            </ul>
+          </div>
+          <div class="col-lg-7">
+            <form class="panel needs-validation" id="proposalForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-7">
+                  <label for="clubName" class="form-label">Club name</label>
+                  <input type="text" class="form-control" id="clubName" required minlength="4" maxlength="40">
+                  <div class="invalid-feedback">Give the club a name of 4 to 40 characters.</div>
+                </div>
+                <div class="col-md-5">
+                  <label for="clubCat" class="form-label">Category</label>
+                  <select class="form-select" id="clubCat" required>
+                    <option value="">Choose</option>
+                  </select>
+                  <div class="invalid-feedback">Choose a category.</div>
+                </div>
+                <div class="col-12">
+                  <label for="clubPurpose" class="form-label">What will the club do?</label>
+                  <textarea class="form-control" id="clubPurpose" rows="3" required minlength="30" maxlength="300"></textarea>
+                  <div class="form-text"><span id="purposeCount">0</span> / 300 characters. Write at least 30.</div>
+                  <div class="invalid-feedback">Describe the club in at least 30 characters.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="clubEmail" class="form-label">Contact email</label>
+                  <input type="email" class="form-control" id="clubEmail" required>
+                  <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="clubMembers" class="form-label">Interested students</label>
+                  <input type="number" class="form-control" id="clubMembers" min="5" max="500" required>
+                  <div class="invalid-feedback">Enter a number from 5 to 500.</div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="clubAgree" required>
+                    <label class="form-check-label" for="clubAgree">I have a faculty coordinator who agreed to support this club.</label>
+                    <div class="invalid-feedback">Confirm this before sending.</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-ink" type="submit">Send proposal</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SDG 9 -->
+    <section id="sdg" class="section">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <div class="sdg-badge" aria-hidden="true"><span>9</span></div>
+            <h2 class="sdg-title">Built for SDG 9: Industry, Innovation and Infrastructure</h2>
+            <p>This portal supports target 9.5: strengthening research and technology capability, and encouraging innovation. It does this by moving campus activity onto shared digital infrastructure that every student can reach.</p>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="sdg-item">
+                  <i class="bi bi-diagram-3"></i>
+                  <h3>Shared digital infrastructure</h3>
+                  <p>One responsive site replaces posters, group chats and paper forms. It works on a phone as well as a laptop.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="sdg-item">
+                  <i class="bi bi-lightbulb"></i>
+                  <h3>Innovation through clubs</h3>
+                  <p>Coding, robotics, AI and entrepreneurship clubs give first-year students a way to build real projects early.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="sdg-item">
+                  <i class="bi bi-universal-access"></i>
+                  <h3>Open to every department</h3>
+                  <p>Anyone can propose a club. Keyboard navigation, labelled forms and readable contrast keep the portal usable for all.</p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="sdg-item">
+                  <i class="bi bi-graph-up-arrow"></i>
+                  <h3>Participation you can see</h3>
+                  <p>Live counts of members, seats and registrations show which activities students actually join.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>CampusConnect: Web Essentials mini project (2611CSSJ102), SRM TRP Engineering College, 2026-2027.</span>
+      <span>Built with HTML5, CSS3, JavaScript and Bootstrap 5.</span>
+    </div>
+  </footer>
+
+  <!-- CLUB DETAIL MODAL -->
+  <div class="modal fade" id="clubModal" tabindex="-1" aria-labelledby="clubModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="cat-tag" id="clubModalCat"></span>
+            <h2 class="modal-title" id="clubModalTitle"></h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="clubModalDesc"></p>
+          <dl class="detail-grid">
+            <div><dt>Meets</dt><dd id="clubModalMeets"></dd></div>
+            <div><dt>Where</dt><dd id="clubModalVenue"></dd></div>
+            <div><dt>Members</dt><dd id="clubModalMembers"></dd></div>
+          </dl>
+          <h3 class="h6 mt-4">Upcoming from this club</h3>
+          <ul class="my-list" id="clubModalEvents"></ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-ink" id="clubModalJoin"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast align-items-center" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastText"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
